@@ -9,7 +9,6 @@ class DroneEnv:
         # mj_resetData automatycznie zeruje czas (data.time), pozycje (qpos) i prędkości (qvel)
         mujoco.mj_resetData(self.model, self.data)
         
-        # Przeliczenie fizyki dla punktu startowego (niezbędne przed pierwszym krokiem!)
         mujoco.mj_forward(self.model, self.data)
         
         pos = self.data.qpos[2]
