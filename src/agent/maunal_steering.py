@@ -16,11 +16,13 @@ class Manual_Steering:
 
     def on_press(self, key):
         print(f"pressed: {key}")
-        if key == keyboard.Key.up:
+        if key == keyboard.Key.space:
             print("up pressed")
             self.hover += 0.1
-        if key == keyboard.Key.down:
+        if key == keyboard.Key.shift:
             self.hover += -0.1
+
+        
 
     def on_release(self, key):
         print(f"released: {key}")
