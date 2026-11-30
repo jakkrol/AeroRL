@@ -14,6 +14,8 @@ class Manual_Steering:
 
         self.listener.start()
 
+        self.moveVector = [0,0,0,0]
+
     def on_press(self, key):
         print(f"pressed: {key}")
         if key == keyboard.Key.space:
@@ -21,11 +23,29 @@ class Manual_Steering:
             self.hover += 0.1
         if key == keyboard.Key.shift:
             self.hover += -0.1
+        if key == keyboard.Key.up:
+            self.moveVector[0] = 0.01
+            self.moveVector[1] = 0.01
+        if key == keyboard.Key.left:
+            self.moveVector[1] = 0.05
+        if key == keyboard.Key.right:
+            self.moveVector[2] = 0.05
+        if key == keyboard.Key.down:
+            self.moveVector[3] = 0.05
 
         
 
     def on_release(self, key):
         print(f"released: {key}")
+        if key == keyboard.Key.up:
+            self.moveVector[0] = 0
+            self.moveVector[1] = 0
+        if key == keyboard.Key.left:
+            self.moveVector[1] = 0
+        if key == keyboard.Key.right:
+            self.moveVector[2] = 0
+        if key == keyboard.Key.down:
+            self.moveVector[3] = 0
         pass
 
 
@@ -40,7 +60,10 @@ class Manual_Steering:
         corrected_power = self.p * pos_error + self.d * vel_error
         corrected_error = self.hover + corrected_power
 
-        action = [corrected_error, corrected_error, corrected_error, corrected_error]
+        #action = [corrected_error, corrected_error, corrected_error, corrected_error]
+        action = [corrected_error + v for v in self.moveVector]
+
+        #print("Wektor ruchu" + action)
 
 
         return action
