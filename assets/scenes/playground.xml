@@ -2,7 +2,7 @@
 <mujoco model="AeroRL Playground">
 
     <compiler angle="radian"/>
-    <option timestep="0.002" gravity="0 0 -9.81"/>
+    <option timestep="0.002" gravity="0 0 -9.81" density="1.225" viscosity="0.000018"/>
     <include file="drone.xml"/>
 
     <asset>

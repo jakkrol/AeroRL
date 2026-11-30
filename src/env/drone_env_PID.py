@@ -13,7 +13,9 @@ class DroneEnv:
         
         pos = self.data.qpos[2]
         vel = self.data.qvel[2]
-        state = [pos, vel]
+        quat_pos = self.data.qpos[3:7] #Orientation quaternion
+        ang_vel = self.data.qvel[3:6] #Roll, Pitch, Yaw
+        state = [pos, vel, quat_pos, ang_vel]
         
         return state
 
@@ -25,6 +27,10 @@ class DroneEnv:
         
         pos = self.data.qpos[2]
         vel = self.data.qvel[2]
-        state = [pos, vel]
+
+        quat_pos = self.data.qpos[3:7] #Orientation quaternion
+        ang_vel = self.data.qvel[3:6] #Roll, Pitch, Yaw
+        state = [pos, vel, quat_pos, ang_vel]
+
         
         return state
